@@ -8,36 +8,139 @@
   // Respect reduced motion
   const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
-  // ===== 1. Console Message =====
+  // ===== 1. Console Message — Tao Te Ching Ch.9 + Konami =====
   console.log(
-    '%c Hey there! 👀 %c\n' +
-    '%c Try the Konami Code... ↑↑↓↓←→←→BA %c',
-    'background: #0ea5e9; color: #0f172a; font-size: 16px; font-weight: bold; padding: 4px 8px; border-radius: 4px;',
-    '',
-    'color: #8b5cf6; font-size: 12px;',
-    ''
+    '功成身退，天之道也。\n' +
+    'Do your work, then step back — the only path to serenity.\n' +
+    '\n' +
+    '⇧⇧⇩⇩⇦⇨⇦⇨ＢＡ'
   );
 
   // ===== 2. Konami Code =====
-  const konamiSequence = [
+  var konamiSequence = [
     'ArrowUp', 'ArrowUp', 'ArrowDown', 'ArrowDown',
     'ArrowLeft', 'ArrowRight', 'ArrowLeft', 'ArrowRight',
     'KeyB', 'KeyA'
   ];
-  let konamiIndex = 0;
+  var konamiIndex = 0;
 
-  const overlay = document.getElementById('konami-overlay');
-  const flash = document.getElementById('konami-flash');
-  const responseEl = document.getElementById('konami-response');
-  const closeBtn = document.getElementById('konami-close');
+  var overlay = document.getElementById('konami-overlay');
+  var flash = document.getElementById('konami-flash');
+  var pokemonDisplay = document.getElementById('konami-pokemon');
+  var pokemonNameEl = document.getElementById('konami-pokemon-name');
+  var pokemonArtEl = document.getElementById('konami-pokemon-art');
+  var closeBtn = document.getElementById('konami-close');
 
-  const responses = {
-    fight: "JOE used MARATHON. It's super effective! (but his knees hurt...)",
-    catch: "You threw a Pok\u00e9 Ball! JOE broke free. He's too caffeinated to catch.",
-    run: "Can't escape! JOE runs a 3:01 marathon\u2014he's faster than you."
+  var PIXEL_SIZE = 10;
+
+  // Pixel art sprites — each char maps to a palette color, '.' = transparent
+  var family = {
+    joe: {
+      name: 'Charizard',
+      palette: { o: '#F08030', r: '#E04028', c: '#F8D878', d: '#705028' },
+      grid: [
+        '..d..........d..',
+        '..dd........dd..',
+        '...oooooooooo...',
+        '..oooooooooooo..',
+        '..oodoooooodoo..',
+        '...oooooooooo...',
+        '....ooocccoo....',
+        '.r..oooooooo..r.',
+        'rr..oooooooo..rr',
+        'rrr.oooooooo.rrr',
+        '.r...oooooo...r.',
+        '.....oooooo.....',
+        '....oo....oo....',
+        '....oo....oo....',
+        '....dd....dd....',
+        '..........rrc...'
+      ]
+    },
+    diana: {
+      name: 'Eevee',
+      palette: { b: '#C09050', c: '#F8E8C0', d: '#705028' },
+      grid: [
+        'dd..........dd',
+        'dbd........dbd',
+        '.bbb......bbb.',
+        '..bbb....bbb..',
+        '...bbbbbbbb...',
+        '..bbbbbbbbbb..',
+        '..bbdbbbbdbb..',
+        '..bbbbbbbbbb..',
+        '...bbbbbbbb...',
+        '..cccccccccc..',
+        '.cccccccccccc.',
+        '..cccccccccc..',
+        '...bbbbbbbb...',
+        '...bb....bb...'
+      ]
+    },
+    basil: {
+      name: 'Pikachu',
+      palette: { y: '#F8D030', d: '#282828', r: '#E04038' },
+      grid: [
+        '.dd........dd.',
+        '.dyd......dyd.',
+        '..yy......yy..',
+        '..yyy....yyy..',
+        '...yyyyyyyy...',
+        '..yyyyyyyyyy..',
+        '..yydyyyydyy..',
+        '..yyyyyyyyyy..',
+        '..yryyyyyyry..',
+        '...yyyyyyyy...',
+        '..yyyyyyyyyy..',
+        '..yyyyyyyyyy..',
+        '...yy....yy...',
+        '...yy....yy...'
+      ]
+    },
+    gio: {
+      name: 'Squirtle',
+      palette: { b: '#68B8D8', c: '#F0D8A0', d: '#384048' },
+      grid: [
+        '.....bbbb.....',
+        '...bbbbbbbb...',
+        '..bbbbbbbbbb..',
+        '..bbdbbbbdbb..',
+        '..bbbbbbbbbb..',
+        '...bccccccb...',
+        '....cccccc....',
+        '...cccccccc...',
+        '..bbccccccbb..',
+        '..bb.cccc.bb..',
+        '...bb....bb...',
+        '...bb....bb...',
+        '...dd....dd...',
+        '..............'
+      ]
+    }
   };
 
-  document.addEventListener('keydown', (e) => {
+  function renderPixelArt(grid, palette, size) {
+    var shadows = [];
+    for (var r = 0; r < grid.length; r++) {
+      for (var c = 0; c < grid[r].length; c++) {
+        var ch = grid[r][c];
+        if (ch !== '.' && palette[ch]) {
+          shadows.push((c * size) + 'px ' + (r * size) + 'px 0 0 ' + palette[ch]);
+        }
+      }
+    }
+    var pixel = document.createElement('div');
+    pixel.style.width = size + 'px';
+    pixel.style.height = size + 'px';
+    pixel.style.boxShadow = shadows.join(',');
+    var wrap = document.createElement('div');
+    wrap.style.width = (grid[0].length * size) + 'px';
+    wrap.style.height = (grid.length * size) + 'px';
+    wrap.appendChild(pixel);
+    return wrap;
+  }
+
+  document.addEventListener('keydown', function (e) {
     if (e.code === konamiSequence[konamiIndex]) {
       konamiIndex++;
       if (konamiIndex === konamiSequence.length) {
@@ -50,16 +153,20 @@
   });
 
   function showKonami() {
+    overlay.inert = false;
     overlay.classList.add('active');
     flash.classList.add('flash');
-    responseEl.textContent = '';
+    pokemonDisplay.style.display = 'none';
+    pokemonNameEl.textContent = '';
+    pokemonArtEl.innerHTML = '';
     document.body.style.overflow = 'hidden';
 
-    setTimeout(() => flash.classList.remove('flash'), 600);
+    setTimeout(function () { flash.classList.remove('flash'); }, 600);
   }
 
   function hideKonami() {
     overlay.classList.remove('active');
+    overlay.inert = true;
     document.body.style.overflow = '';
   }
 
@@ -67,96 +174,71 @@
     closeBtn.addEventListener('click', hideKonami);
   }
 
-  overlay.addEventListener('click', (e) => {
+  overlay.addEventListener('click', function (e) {
     if (e.target === overlay) hideKonami();
   });
 
-  document.querySelectorAll('.konami-btn').forEach((btn) => {
-    btn.addEventListener('click', () => {
-      const action = btn.dataset.action;
-      responseEl.style.opacity = '0';
-      setTimeout(() => {
-        responseEl.textContent = responses[action] || '';
-        responseEl.style.opacity = '1';
-      }, 150);
+  function selectMember(key) {
+    var pokemon = family[key];
+    if (!pokemon) return;
+    pokemonNameEl.textContent = key.toUpperCase() + ' chose ' + pokemon.name + '!';
+    pokemonArtEl.innerHTML = '';
+    pokemonArtEl.appendChild(renderPixelArt(pokemon.grid, pokemon.palette, PIXEL_SIZE));
+    pokemonDisplay.style.display = 'block';
+  }
+
+  document.querySelectorAll('.konami-btn').forEach(function (btn) {
+    btn.addEventListener('click', function () {
+      selectMember(btn.dataset.member);
     });
   });
 
-  document.addEventListener('keydown', (e) => {
+  document.addEventListener('keydown', function (e) {
     if (e.key === 'Escape' && overlay.classList.contains('active')) {
       hideKonami();
     }
   });
 
-  // ===== 3. Running Figure =====
-  if (!prefersReducedMotion) {
-    const runner = document.getElementById('runner-sprite');
+  // ===== 3. Tall Grass =====
+  var tallGrass = document.getElementById('tall-grass');
+  var memberKeys = Object.keys(family);
 
-    function sendRunner() {
-      runner.classList.remove('running');
-      // Force reflow
-      void runner.offsetWidth;
-      runner.classList.add('running');
+  var firstGrassClick = true;
 
-      setTimeout(() => {
-        runner.classList.remove('running');
-      }, 8200);
-
-      scheduleNextRun();
-    }
-
-    function scheduleNextRun() {
-      const delay = 45000 + Math.random() * 45000; // 45-90 seconds
-      setTimeout(sendRunner, delay);
-    }
-
-    // First run after 10-20 seconds
-    setTimeout(sendRunner, 10000 + Math.random() * 10000);
-  }
-
-  // ===== 4. Tall Grass =====
-  const tallGrass = document.getElementById('tall-grass');
-  const pikachuPopup = document.getElementById('pikachu-popup');
-  let grassClicks = 0;
-
-  if (tallGrass && pikachuPopup) {
-    tallGrass.addEventListener('click', () => {
-      grassClicks++;
-      if (grassClicks === 3) {
-        grassClicks = 0;
-        pikachuPopup.classList.add('active');
-        setTimeout(() => {
-          pikachuPopup.classList.remove('active');
-        }, 2500);
+  if (tallGrass) {
+    tallGrass.addEventListener('click', function () {
+      if (firstGrassClick || Math.random() < 0.33) {
+        firstGrassClick = false;
+        var key = memberKeys[Math.floor(Math.random() * memberKeys.length)];
+        showKonami();
+        selectMember(key);
       }
     });
   }
 
-  // ===== 5. PR Counter =====
-  const prTime = document.getElementById('pr-time');
-  let counting = false;
+  // ===== 4. PR Counter =====
+  var prTime = document.getElementById('pr-time');
+  var counting = false;
 
   if (prTime) {
-    prTime.addEventListener('click', () => {
+    prTime.addEventListener('click', function () {
       if (counting) return;
       counting = true;
       prTime.classList.add('counting');
 
-      const targetSeconds = 3 * 3600 + 1 * 60 + 4; // 3:01:04 = 10864 seconds
-      const duration = 3000; // 3 seconds for the whole animation
-      const startTime = performance.now();
+      var targetSeconds = 3 * 3600 + 1 * 60 + 4; // 3:01:04 = 10864 seconds
+      var duration = 3000;
+      var startTime = performance.now();
 
       function updateCounter(now) {
-        const elapsed = now - startTime;
-        const progress = Math.min(elapsed / duration, 1);
+        var elapsed = now - startTime;
+        var progress = Math.min(elapsed / duration, 1);
+        var eased = 1 - Math.pow(1 - progress, 3);
+        var currentSeconds = Math.round(eased * targetSeconds);
 
-        // Ease-out curve
-        const eased = 1 - Math.pow(1 - progress, 3);
-        const currentSeconds = Math.round(eased * targetSeconds);
-
-        const h = Math.floor(currentSeconds / 3600);
-        const m = Math.floor((currentSeconds % 3600) / 60);
-        const s = currentSeconds % 60;
+        var h = Math.floor(currentSeconds / 3600);
+        var m = Math.floor((currentSeconds % 3600) / 60);
+        var s = currentSeconds % 60;
 
         prTime.textContent =
           h + ':' +
@@ -167,7 +249,7 @@
           requestAnimationFrame(updateCounter);
         } else {
           prTime.textContent = '3:01:04';
-          setTimeout(() => {
+          setTimeout(function () {
             prTime.classList.remove('counting');
             counting = false;
           }, 1000);

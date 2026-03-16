@@ -195,7 +195,6 @@ a:hover {
   display: flex;
   justify-content: center;
   gap: 16px;
-  margin-bottom: 48px;
 }
 
 .hero-social-link {
@@ -221,41 +220,6 @@ a:hover {
   flex-shrink: 0;
 }
 
-/* Scroll indicator */
-.scroll-indicator {
-  position: absolute;
-  bottom: 40px;
-  left: 50%;
-  transform: translateX(-50%);
-}
-
-.scroll-indicator span {
-  display: block;
-  width: 24px;
-  height: 38px;
-  border: 2px solid var(--text-tertiary);
-  border-radius: 12px;
-  position: relative;
-}
-
-.scroll-indicator span::after {
-  content: '';
-  display: block;
-  width: 4px;
-  height: 8px;
-  background: var(--text-tertiary);
-  border-radius: 2px;
-  position: absolute;
-  top: 6px;
-  left: 50%;
-  transform: translateX(-50%);
-  animation: scroll-bounce 2s ease-in-out infinite;
-}
-
-@keyframes scroll-bounce {
-  0%, 100% { transform: translateX(-50%) translateY(0); opacity: 1; }
-  50% { transform: translateX(-50%) translateY(10px); opacity: 0.3; }
-}
 
 /* ========================================
    Sections (shared)
@@ -647,71 +611,6 @@ a:hover {
   transform: translateY(0);
 }
 
-/* ========================================
-   Runner Sprite (easter egg)
-   ======================================== */
-.runner-sprite {
-  position: fixed;
-  bottom: 8px;
-  left: -40px;
-  z-index: 40;
-  opacity: 0;
-  pointer-events: none;
-  transition: none;
-}
-
-.runner-sprite.running {
-  opacity: 0.6;
-  animation: runner-cross 8s linear forwards;
-}
-
-@keyframes runner-cross {
-  0% { transform: translateX(0); }
-  100% { transform: translateX(calc(100vw + 80px)); }
-}
-
-.runner-arm-l, .runner-arm-r,
-.runner-leg-l, .runner-leg-r {
-  transform-origin: 12px 10px;
-}
-
-.runner-sprite.running .runner-arm-l {
-  animation: arm-swing-l 0.4s ease-in-out infinite alternate;
-}
-
-.runner-sprite.running .runner-arm-r {
-  animation: arm-swing-r 0.4s ease-in-out infinite alternate;
-}
-
-.runner-sprite.running .runner-leg-l {
-  animation: leg-swing-l 0.4s ease-in-out infinite alternate;
-  transform-origin: 12px 18px;
-}
-
-.runner-sprite.running .runner-leg-r {
-  animation: leg-swing-r 0.4s ease-in-out infinite alternate;
-  transform-origin: 12px 18px;
-}
-
-@keyframes arm-swing-l {
-  0% { transform: rotate(-15deg); }
-  100% { transform: rotate(15deg); }
-}
-
-@keyframes arm-swing-r {
-  0% { transform: rotate(15deg); }
-  100% { transform: rotate(-15deg); }
-}
-
-@keyframes leg-swing-l {
-  0% { transform: rotate(20deg); }
-  100% { transform: rotate(-20deg); }
-}
-
-@keyframes leg-swing-r {
-  0% { transform: rotate(-20deg); }
-  100% { transform: rotate(20deg); }
-}
 
 /* ========================================
    Konami Overlay
@@ -754,7 +653,7 @@ a:hover {
 .konami-content {
   position: relative;
   width: 100%;
-  max-width: 420px;
+  max-width: 680px;
   padding: 24px;
 }
 
@@ -783,16 +682,6 @@ a:hover {
 
 .konami-text strong {
   color: var(--accent);
-}
-
-.konami-sprite {
-  margin: 0 auto 24px;
-  animation: konami-sprite-bounce 1s ease-in-out infinite;
-}
-
-@keyframes konami-sprite-bounce {
-  0%, 100% { transform: translateY(0); }
-  50% { transform: translateY(-8px); }
 }
 
 .konami-buttons {
@@ -826,12 +715,31 @@ a:hover {
   transform: scale(0.95);
 }
 
-.konami-response {
-  margin-top: 20px;
-  font-size: 1rem;
-  color: var(--text-secondary);
-  min-height: 24px;
-  transition: opacity 0.3s ease;
+.konami-subtitle {
+  color: var(--text-tertiary);
+  font-size: 0.9rem;
+  margin-bottom: 16px;
+}
+
+.konami-pokemon {
+  margin-top: 24px;
+  text-align: center;
+}
+
+.konami-pokemon-name {
+  font-family: var(--font-heading);
+  font-weight: 700;
+  font-size: 1.2rem;
+  color: var(--accent);
+  margin-bottom: 8px;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+}
+
+.konami-pokemon-art {
+  display: flex;
+  justify-content: center;
+  padding: 16px 0;
 }
 
 .konami-close {
@@ -850,49 +758,6 @@ a:hover {
 
 .konami-close:hover {
   color: var(--text-primary);
-}
-
-/* ========================================
-   Pikachu Popup
-   ======================================== */
-.pikachu-popup {
-  position: fixed;
-  bottom: 80px;
-  left: 50%;
-  transform: translateX(-50%) translateY(20px);
-  background: var(--bg-surface);
-  border: 2px solid #facc15;
-  border-radius: var(--radius-md);
-  padding: 16px 28px;
-  text-align: center;
-  z-index: 100;
-  opacity: 0;
-  visibility: hidden;
-  transition: all 0.4s ease;
-  pointer-events: none;
-}
-
-.pikachu-popup.active {
-  opacity: 1;
-  visibility: visible;
-  transform: translateX(-50%) translateY(0);
-}
-
-.pikachu-popup p {
-  font-family: var(--font-heading);
-  font-weight: 700;
-  font-size: 1.1rem;
-  color: var(--text-primary);
-}
-
-.pikachu-popup strong {
-  color: #facc15;
-}
-
-.pikachu-icon {
-  font-size: 2rem;
-  display: block;
-  margin-top: 8px;
 }
 
 /* ========================================
@@ -975,10 +840,6 @@ a:hover {
   .fade-in-section {
     opacity: 1;
     transform: none;
-  }
-
-  .runner-sprite {
-    display: none;
   }
 
   .hero-bg {
