@@ -22,7 +22,8 @@
         <a href="#about"><span class="nav-num">§1</span>about</a>
         <a href="#experience"><span class="nav-num">§2</span>experience</a>
         <a href="#projects"><span class="nav-num">§3</span>projects</a>
-        <a href="#running"><span class="nav-num">§4</span>running</a>
+        <a href="#aoc"><span class="nav-num">§4</span>aoc</a>
+        <a href="#running"><span class="nav-num">§5</span>running</a>
       </div>
       <div class="nav-social">
         <a href="https://github.com/jlaurendi" target="_blank" rel="noopener noreferrer" aria-label="GitHub">
@@ -210,10 +211,44 @@
     </div>
   </section>
 
-  <!-- ===== §4 Running ===== -->
+  <!-- ===== §4 Advent of Code ===== -->
+  <section class="section aoc fade-in-section" id="aoc">
+    <div class="container">
+      <h2 class="section-title"><span class="section-num">&sect;4</span>Advent of Code</h2>
+      <p class="cmd"><span class="cmd-prompt">$</span> grep -c '&#9733;' ~/aoc/*/</p>
+      <p class="prose">
+        Every December, <a href="https://adventofcode.com/" target="_blank" rel="noopener noreferrer">Advent of Code</a> releases a new programming puzzle each day. I've been solving them since 2015, in Python, Ruby and Rust. Each filled square below is a solved day; click one to see the code.
+      </p>
+
+      <div class="aoc-cal" id="aoc-cal" aria-label="Advent of Code days solved, by year"></div>
+
+      <ul class="aoc-legend" id="aoc-legend" aria-label="Languages"></ul>
+
+      <dl class="running-stats aoc-stats">
+        <div class="running-stat">
+          <dt>days solved</dt>
+          <dd data-aoc="solved">&mdash;</dd>
+        </div>
+        <div class="running-stat">
+          <dt>years</dt>
+          <dd data-aoc="years">&mdash;</dd>
+        </div>
+        <div class="running-stat">
+          <dt>full calendars</dt>
+          <dd data-aoc="complete">&mdash;</dd>
+        </div>
+      </dl>
+
+      <a href="https://github.com/jlaurendi/advent-of-code" target="_blank" rel="noopener noreferrer" class="running-cta">
+        [ view code on github &rarr; ]
+      </a>
+    </div>
+  </section>
+
+  <!-- ===== §5 Running ===== -->
   <section class="section running fade-in-section" id="running">
     <div class="container">
-      <h2 class="section-title"><span class="section-num">&sect;4</span>The 50-State Challenge</h2>
+      <h2 class="section-title"><span class="section-num">&sect;5</span>The 50-State Challenge</h2>
       <p class="prose">
         I'm on a mission to run a marathon in every U.S. state. From the streets of Berlin (PR: <span class="pr-time" id="pr-time" title="Just 65 seconds from sub-3:00...">3:01:04</span>) to ultramarathons, running is the thread that ties everything together.
       </p>
@@ -292,6 +327,7 @@
 
   <script src="js/config.js"></script>
   <script src="js/app.js"></script>
+  <script src="js/aoc.js"></script>
   <script src="js/repl.js"></script>
   <script src="js/easter-eggs.js"></script>
 </body>

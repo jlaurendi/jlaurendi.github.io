@@ -1,0 +1,941 @@
+{
+  "repo": "jlaurendi/advent-of-code",
+  "branch": "main",
+  "years": [
+    {
+      "year": 2015,
+      "days": 25,
+      "solved": [
+        {
+          "day": 1,
+          "langs": [
+            "python"
+          ],
+          "path": "2015/01"
+        },
+        {
+          "day": 2,
+          "langs": [
+            "python"
+          ],
+          "path": "2015/02"
+        },
+        {
+          "day": 3,
+          "langs": [
+            "python"
+          ],
+          "path": "2015/03"
+        },
+        {
+          "day": 4,
+          "langs": [
+            "python"
+          ],
+          "path": "2015/04"
+        },
+        {
+          "day": 5,
+          "langs": [
+            "python"
+          ],
+          "path": "2015/05"
+        },
+        {
+          "day": 6,
+          "langs": [
+            "python"
+          ],
+          "path": "2015/06"
+        },
+        {
+          "day": 7,
+          "langs": [
+            "python"
+          ],
+          "path": "2015/07"
+        },
+        {
+          "day": 8,
+          "langs": [
+            "python"
+          ],
+          "path": "2015/08"
+        },
+        {
+          "day": 9,
+          "langs": [
+            "python"
+          ],
+          "path": "2015/09"
+        },
+        {
+          "day": 10,
+          "langs": [
+            "python"
+          ],
+          "path": "2015/10"
+        },
+        {
+          "day": 11,
+          "langs": [
+            "python"
+          ],
+          "path": "2015/11"
+        },
+        {
+          "day": 12,
+          "langs": [
+            "python"
+          ],
+          "path": "2015/12"
+        },
+        {
+          "day": 13,
+          "langs": [
+            "python"
+          ],
+          "path": "2015/13"
+        },
+        {
+          "day": 14,
+          "langs": [
+            "python"
+          ],
+          "path": "2015/14"
+        },
+        {
+          "day": 15,
+          "langs": [
+            "python"
+          ],
+          "path": "2015/15"
+        },
+        {
+          "day": 16,
+          "langs": [
+            "python"
+          ],
+          "path": "2015/16"
+        },
+        {
+          "day": 17,
+          "langs": [
+            "python"
+          ],
+          "path": "2015/17"
+        },
+        {
+          "day": 18,
+          "langs": [
+            "python"
+          ],
+          "path": "2015/18"
+        },
+        {
+          "day": 19,
+          "langs": [
+            "python"
+          ],
+          "path": "2015/19"
+        },
+        {
+          "day": 20,
+          "langs": [
+            "python"
+          ],
+          "path": "2015/20"
+        },
+        {
+          "day": 21,
+          "langs": [
+            "python"
+          ],
+          "path": "2015/21"
+        },
+        {
+          "day": 22,
+          "langs": [
+            "python"
+          ],
+          "path": "2015/22"
+        },
+        {
+          "day": 23,
+          "langs": [
+            "python"
+          ],
+          "path": "2015/23"
+        },
+        {
+          "day": 24,
+          "langs": [
+            "python"
+          ],
+          "path": "2015/24"
+        },
+        {
+          "day": 25,
+          "langs": [
+            "python"
+          ],
+          "path": "2015/25"
+        }
+      ]
+    },
+    {
+      "year": 2017,
+      "days": 25,
+      "solved": [
+        {
+          "day": 1,
+          "langs": [
+            "python"
+          ],
+          "path": "2017/01"
+        },
+        {
+          "day": 2,
+          "langs": [
+            "python"
+          ],
+          "path": "2017/02"
+        },
+        {
+          "day": 3,
+          "langs": [
+            "python"
+          ],
+          "path": "2017/03"
+        },
+        {
+          "day": 4,
+          "langs": [
+            "python"
+          ],
+          "path": "2017/04"
+        },
+        {
+          "day": 5,
+          "langs": [
+            "python"
+          ],
+          "path": "2017/05"
+        },
+        {
+          "day": 6,
+          "langs": [
+            "python"
+          ],
+          "path": "2017/06"
+        },
+        {
+          "day": 7,
+          "langs": [
+            "python"
+          ],
+          "path": "2017/07"
+        },
+        {
+          "day": 8,
+          "langs": [
+            "python"
+          ],
+          "path": "2017/08"
+        },
+        {
+          "day": 9,
+          "langs": [
+            "python"
+          ],
+          "path": "2017/09"
+        },
+        {
+          "day": 10,
+          "langs": [
+            "python"
+          ],
+          "path": "2017/10"
+        },
+        {
+          "day": 11,
+          "langs": [
+            "python"
+          ],
+          "path": "2017/11"
+        },
+        {
+          "day": 12,
+          "langs": [
+            "python"
+          ],
+          "path": "2017/12"
+        },
+        {
+          "day": 13,
+          "langs": [
+            "python"
+          ],
+          "path": "2017/13"
+        },
+        {
+          "day": 14,
+          "langs": [
+            "python"
+          ],
+          "path": "2017/14"
+        },
+        {
+          "day": 15,
+          "langs": [
+            "python"
+          ],
+          "path": "2017/15"
+        },
+        {
+          "day": 16,
+          "langs": [
+            "python"
+          ],
+          "path": "2017/16"
+        },
+        {
+          "day": 17,
+          "langs": [
+            "python"
+          ],
+          "path": "2017/17"
+        },
+        {
+          "day": 18,
+          "langs": [
+            "python"
+          ],
+          "path": "2017/18"
+        },
+        {
+          "day": 19,
+          "langs": [
+            "python"
+          ],
+          "path": "2017/19"
+        },
+        {
+          "day": 20,
+          "langs": [
+            "python"
+          ],
+          "path": "2017/20"
+        },
+        {
+          "day": 21,
+          "langs": [
+            "python"
+          ],
+          "path": "2017/21"
+        },
+        {
+          "day": 22,
+          "langs": [
+            "python"
+          ],
+          "path": "2017/22"
+        },
+        {
+          "day": 23,
+          "langs": [
+            "python"
+          ],
+          "path": "2017/23"
+        },
+        {
+          "day": 24,
+          "langs": [
+            "python"
+          ],
+          "path": "2017/24"
+        },
+        {
+          "day": 25,
+          "langs": [
+            "python"
+          ],
+          "path": "2017/25"
+        }
+      ]
+    },
+    {
+      "year": 2018,
+      "days": 25,
+      "solved": [
+        {
+          "day": 1,
+          "langs": [
+            "python"
+          ],
+          "path": "2018/01"
+        },
+        {
+          "day": 2,
+          "langs": [
+            "python"
+          ],
+          "path": "2018/02"
+        },
+        {
+          "day": 3,
+          "langs": [
+            "python"
+          ],
+          "path": "2018/03"
+        },
+        {
+          "day": 4,
+          "langs": [
+            "python"
+          ],
+          "path": "2018/04"
+        },
+        {
+          "day": 5,
+          "langs": [
+            "python"
+          ],
+          "path": "2018/05"
+        },
+        {
+          "day": 6,
+          "langs": [
+            "python"
+          ],
+          "path": "2018/06"
+        },
+        {
+          "day": 7,
+          "langs": [
+            "python"
+          ],
+          "path": "2018/07"
+        },
+        {
+          "day": 8,
+          "langs": [
+            "python"
+          ],
+          "path": "2018/08"
+        },
+        {
+          "day": 9,
+          "langs": [
+            "python"
+          ],
+          "path": "2018/09"
+        },
+        {
+          "day": 10,
+          "langs": [
+            "python"
+          ],
+          "path": "2018/10"
+        },
+        {
+          "day": 11,
+          "langs": [
+            "python"
+          ],
+          "path": "2018/11"
+        },
+        {
+          "day": 12,
+          "langs": [
+            "python"
+          ],
+          "path": "2018/12"
+        },
+        {
+          "day": 13,
+          "langs": [
+            "python"
+          ],
+          "path": "2018/13"
+        },
+        {
+          "day": 14,
+          "langs": [
+            "python"
+          ],
+          "path": "2018/14"
+        },
+        {
+          "day": 15,
+          "langs": [
+            "python"
+          ],
+          "path": "2018/15"
+        },
+        {
+          "day": 16,
+          "langs": [
+            "python"
+          ],
+          "path": "2018/16"
+        },
+        {
+          "day": 17,
+          "langs": [
+            "python"
+          ],
+          "path": "2018/17"
+        },
+        {
+          "day": 18,
+          "langs": [
+            "python"
+          ],
+          "path": "2018/18"
+        },
+        {
+          "day": 19,
+          "langs": [
+            "python"
+          ],
+          "path": "2018/19"
+        },
+        {
+          "day": 20,
+          "langs": [
+            "python"
+          ],
+          "path": "2018/20"
+        },
+        {
+          "day": 21,
+          "langs": [
+            "python"
+          ],
+          "path": "2018/21"
+        },
+        {
+          "day": 22,
+          "langs": [
+            "python"
+          ],
+          "path": "2018/22"
+        },
+        {
+          "day": 23,
+          "langs": [
+            "python"
+          ],
+          "path": "2018/23"
+        },
+        {
+          "day": 24,
+          "langs": [
+            "python"
+          ],
+          "path": "2018/24"
+        },
+        {
+          "day": 25,
+          "langs": [
+            "python"
+          ],
+          "path": "2018/25"
+        }
+      ]
+    },
+    {
+      "year": 2019,
+      "days": 25,
+      "solved": [
+        {
+          "day": 1,
+          "langs": [
+            "python"
+          ],
+          "path": "2019/01"
+        },
+        {
+          "day": 2,
+          "langs": [
+            "python"
+          ],
+          "path": "2019/02"
+        },
+        {
+          "day": 3,
+          "langs": [
+            "python"
+          ],
+          "path": "2019/03"
+        },
+        {
+          "day": 4,
+          "langs": [
+            "python"
+          ],
+          "path": "2019/04"
+        },
+        {
+          "day": 5,
+          "langs": [
+            "python"
+          ],
+          "path": "2019/05"
+        },
+        {
+          "day": 6,
+          "langs": [
+            "python"
+          ],
+          "path": "2019/06"
+        },
+        {
+          "day": 7,
+          "langs": [
+            "python"
+          ],
+          "path": "2019/07"
+        },
+        {
+          "day": 8,
+          "langs": [
+            "python"
+          ],
+          "path": "2019/08"
+        },
+        {
+          "day": 9,
+          "langs": [
+            "python"
+          ],
+          "path": "2019/09"
+        },
+        {
+          "day": 10,
+          "langs": [
+            "python"
+          ],
+          "path": "2019/10"
+        },
+        {
+          "day": 11,
+          "langs": [
+            "python"
+          ],
+          "path": "2019/11"
+        }
+      ]
+    },
+    {
+      "year": 2020,
+      "days": 25,
+      "solved": [
+        {
+          "day": 1,
+          "langs": [
+            "python"
+          ],
+          "path": "2020/01"
+        },
+        {
+          "day": 2,
+          "langs": [
+            "python"
+          ],
+          "path": "2020/02"
+        },
+        {
+          "day": 3,
+          "langs": [
+            "python"
+          ],
+          "path": "2020/03"
+        },
+        {
+          "day": 4,
+          "langs": [
+            "python"
+          ],
+          "path": "2020/04"
+        },
+        {
+          "day": 5,
+          "langs": [
+            "python"
+          ],
+          "path": "2020/05"
+        },
+        {
+          "day": 6,
+          "langs": [
+            "python"
+          ],
+          "path": "2020/06"
+        },
+        {
+          "day": 7,
+          "langs": [
+            "python"
+          ],
+          "path": "2020/07"
+        }
+      ]
+    },
+    {
+      "year": 2021,
+      "days": 25,
+      "solved": [
+        {
+          "day": 1,
+          "langs": [
+            "python"
+          ],
+          "path": "2021/01"
+        },
+        {
+          "day": 2,
+          "langs": [
+            "python"
+          ],
+          "path": "2021/02"
+        },
+        {
+          "day": 3,
+          "langs": [
+            "python"
+          ],
+          "path": "2021/03"
+        },
+        {
+          "day": 4,
+          "langs": [
+            "python"
+          ],
+          "path": "2021/04"
+        },
+        {
+          "day": 5,
+          "langs": [
+            "python"
+          ],
+          "path": "2021/05"
+        },
+        {
+          "day": 6,
+          "langs": [
+            "python"
+          ],
+          "path": "2021/06"
+        }
+      ]
+    },
+    {
+      "year": 2022,
+      "days": 25,
+      "solved": [
+        {
+          "day": 1,
+          "langs": [
+            "ruby"
+          ],
+          "path": "2022/01"
+        },
+        {
+          "day": 2,
+          "langs": [
+            "ruby"
+          ],
+          "path": "2022/02"
+        },
+        {
+          "day": 3,
+          "langs": [
+            "ruby"
+          ],
+          "path": "2022/03"
+        },
+        {
+          "day": 4,
+          "langs": [
+            "ruby"
+          ],
+          "path": "2022/04"
+        },
+        {
+          "day": 5,
+          "langs": [
+            "ruby"
+          ],
+          "path": "2022/05"
+        },
+        {
+          "day": 6,
+          "langs": [
+            "ruby"
+          ],
+          "path": "2022/06"
+        },
+        {
+          "day": 7,
+          "langs": [
+            "ruby"
+          ],
+          "path": "2022/07"
+        },
+        {
+          "day": 8,
+          "langs": [
+            "ruby"
+          ],
+          "path": "2022/08"
+        },
+        {
+          "day": 10,
+          "langs": [
+            "ruby"
+          ],
+          "path": "2022/10"
+        }
+      ]
+    },
+    {
+      "year": 2023,
+      "days": 25,
+      "solved": [
+        {
+          "day": 1,
+          "langs": [
+            "ruby"
+          ],
+          "path": "2023/01"
+        },
+        {
+          "day": 2,
+          "langs": [
+            "ruby"
+          ],
+          "path": "2023/02"
+        },
+        {
+          "day": 3,
+          "langs": [
+            "ruby"
+          ],
+          "path": "2023/03"
+        },
+        {
+          "day": 7,
+          "langs": [
+            "ruby"
+          ],
+          "path": "2023/07"
+        },
+        {
+          "day": 8,
+          "langs": [
+            "ruby"
+          ],
+          "path": "2023/08"
+        },
+        {
+          "day": 9,
+          "langs": [
+            "ruby"
+          ],
+          "path": "2023/09"
+        },
+        {
+          "day": 18,
+          "langs": [
+            "ruby"
+          ],
+          "path": "2023/18"
+        },
+        {
+          "day": 20,
+          "langs": [
+            "ruby"
+          ],
+          "path": "2023/20"
+        },
+        {
+          "day": 25,
+          "langs": [
+            "ruby"
+          ],
+          "path": "2023/25"
+        }
+      ]
+    },
+    {
+      "year": 2024,
+      "days": 25,
+      "solved": [
+        {
+          "day": 1,
+          "langs": [
+            "rust"
+          ],
+          "path": "2024/rust/src/bin/1.rs"
+        },
+        {
+          "day": 2,
+          "langs": [
+            "rust"
+          ],
+          "path": "2024/rust/src/bin/2.rs"
+        }
+      ]
+    },
+    {
+      "year": 2026,
+      "days": 12,
+      "solved": [
+        {
+          "day": 1,
+          "langs": [
+            "python"
+          ],
+          "path": "2026/01"
+        },
+        {
+          "day": 2,
+          "langs": [
+            "python"
+          ],
+          "path": "2026/02"
+        },
+        {
+          "day": 3,
+          "langs": [
+            "python"
+          ],
+          "path": "2026/03"
+        },
+        {
+          "day": 4,
+          "langs": [
+            "python"
+          ],
+          "path": "2026/04"
+        },
+        {
+          "day": 5,
+          "langs": [
+            "python"
+          ],
+          "path": "2026/05"
+        },
+        {
+          "day": 6,
+          "langs": [
+            "python"
+          ],
+          "path": "2026/06"
+        }
+      ]
+    }
+  ]
+}
