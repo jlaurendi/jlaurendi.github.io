@@ -205,13 +205,20 @@
 
   var firstGrassClick = true;
 
+  function randomEncounter() {
+    var key = memberKeys[Math.floor(Math.random() * memberKeys.length)];
+    showKonami();
+    selectMember(key);
+  }
+
+  // Used by the hero REPL's `touch grass` command.
+  window.jlEncounter = randomEncounter;
+
   if (tallGrass) {
     tallGrass.addEventListener('click', function () {
       if (firstGrassClick || Math.random() < 0.33) {
         firstGrassClick = false;
-        var key = memberKeys[Math.floor(Math.random() * memberKeys.length)];
-        showKonami();
-        selectMember(key);
+        randomEncounter();
       }
     });
   }

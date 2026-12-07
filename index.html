@@ -43,14 +43,17 @@
       <path id="hero-scope-path" class="scope-curve" d=""/>
     </svg>
     <div class="container hero-content">
-      <p class="prompt"><span class="prompt-host">guest@laurendi</span>:<span class="prompt-dir">~</span>$ whoami<span class="cursor" aria-hidden="true"></span></p>
+      <p class="prompt"><span class="prompt-host">guest@laurendi</span>:<span class="prompt-dir">~</span>$ whoami</p>
       <h1 class="hero-name">Joe Laurendi</h1>
-      <div class="theorem">
-        <p>
-          <span class="thm-label">Theorem 1.</span>
-          <em>Joe</em> &isin; <var>E</var> &cap; <var>F</var> &cap; <var>R</var>, where <var>E</var> is the set of software engineers, <var>F</var> the set of founders, and <var>R</var> the set of marathon runners.
-        </p>
-        <p class="proof"><em>Proof.</em> By construction; see &sect;2&ndash;&sect;4. <span class="qed">&#8718;</span></p>
+      <div class="repl" id="repl">
+        <div class="repl-log" id="repl-log" aria-live="polite">
+          <p class="prompt"><span class="prompt-host">guest@laurendi</span>:<span class="prompt-dir">~</span>$ ls roles/</p>
+          <p class="repl-out repl-cols"><span class="repl-dir">software-engineer/</span> <span class="repl-dir">founder/</span> <span class="repl-dir">marathon-runner/</span></p>
+        </div>
+        <form class="prompt repl-line" id="repl-form" autocomplete="off">
+          <label for="repl-input"><span class="prompt-host">guest@laurendi</span>:<span class="prompt-dir">~</span>$</label>
+          <input id="repl-input" class="repl-input" type="text" name="repl-cmd" autocomplete="off" data-1p-ignore data-lpignore="true" aria-label="Terminal command" placeholder="type 'help' and press enter" autocapitalize="off" autocorrect="off" spellcheck="false" enterkeyhint="go">
+        </form>
       </div>
       <div class="hero-social">
         <a href="https://github.com/jlaurendi" target="_blank" rel="noopener noreferrer" class="hero-social-link">
@@ -74,17 +77,6 @@
       <p class="prose">
         I'm a software engineer and startup founder with 15+ years of experience building products from zero to scale. I co-founded Bright Cellars, growing it from an idea to 100+ employees and 8-figure revenue. These days I'm building AI-powered tools at Airtable. When I'm not coding, I'm chasing my goal of running a marathon in all 50 U.S. states.
       </p>
-      <table class="booktabs">
-        <caption><span class="caption-label">Table 1.</span> Selected invariants.</caption>
-        <thead>
-          <tr><th>quantity</th><th>value</th></tr>
-        </thead>
-        <tbody>
-          <tr><td><code>years_in_tech</code></td><td class="num">&ge; 15</td></tr>
-          <tr><td><code>years_racing</code></td><td class="num">&ge; 23</td></tr>
-          <tr><td><code>|states_run|</code></td><td class="num">= 28</td></tr>
-        </tbody>
-      </table>
     </div>
   </section>
 
@@ -194,17 +186,6 @@
         I'm on a mission to run a marathon in every U.S. state. From the streets of Berlin (PR: <span class="pr-time" id="pr-time" title="Just 65 seconds from sub-3:00...">3:01:04</span>) to ultramarathons, running is the thread that ties everything together.
       </p>
 
-      <div class="equation" role="img" aria-label="Progress equals 28 over 50, which is 0.56">
-        <span class="eq-body">
-          <var>p</var> =
-          <span class="frac"><span class="frac-num">|states run|</span><span class="frac-den">|states|</span></span>
-          =
-          <span class="frac"><span class="frac-num">28</span><span class="frac-den">50</span></span>
-          = 0.56
-        </span>
-        <span class="eq-num">(4.1)</span>
-      </div>
-
       <div class="state-grid" id="state-grid" data-done="28" data-total="50" aria-hidden="true"></div>
 
       <dl class="running-stats">
@@ -278,6 +259,7 @@
 
 
   <script src="js/app.js"></script>
+  <script src="js/repl.js"></script>
   <script src="js/easter-eggs.js"></script>
 </body>
 </html>
