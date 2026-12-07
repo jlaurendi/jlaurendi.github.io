@@ -1,4 +1,5 @@
 import { test, expect } from '@playwright/test';
+import { mockAoc } from './mock-aoc.mjs';
 
 // Runs a command in the hero REPL and returns the text it printed.
 // Directory listings come back space-separated.
@@ -21,6 +22,7 @@ async function run(page, command) {
 const label = (page) => page.locator('#repl-form label');
 
 test.beforeEach(async ({ page }) => {
+  await mockAoc(page);
   await page.goto('/');
 });
 
@@ -31,7 +33,7 @@ test('starts in ~/jl', async ({ page }) => {
 
 test('ls lists the site sections', async ({ page }) => {
   const out = await run(page, 'ls');
-  for (const name of ['about/', 'experience/', 'projects/', 'running/', 'roles/']) {
+  for (const name of ['about/', 'experience/', 'projects/', 'aoc/', 'running/', 'roles/']) {
     expect(out).toContain(name);
   }
 });
@@ -176,4 +178,10 @@ test('tab completes commands and paths', async ({ page }) => {
   await input.fill('cd ~/j');
   await input.press('Tab');
   await expect(input).toHaveValue('cd ~/jl/');
+});
+
+test('cat aoc/stars.txt prints one row of stars per year', async ({ page }) => {
+  const out = await run(page, 'cat aoc/stars.txt');
+  expect(out).toContain('2015 ' + '*'.repeat(25) + ' 25/25');
+  expect(out).toMatch(/2026 \*{6}\.{6} {13} 6\/12/);
 });

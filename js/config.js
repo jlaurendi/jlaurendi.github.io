@@ -5,7 +5,9 @@
 
 window.SITE = {
   statesDone: 28,
-  statesTotal: 50
+  statesTotal: 50,
+  // Written by a GitHub Action in the advent-of-code repo on every push.
+  aocUrl: 'https://raw.githubusercontent.com/jlaurendi/advent-of-code/main/aoc.json'
 };
 
 (function () {

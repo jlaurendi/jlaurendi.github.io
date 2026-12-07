@@ -21,11 +21,12 @@
     linkedin: 'https://linkedin.com/in/jlaurendi',
     map: 'https://jlaurendi.github.io/jl-50-states/',
     parks: 'https://jlaurendi.github.io/national-park-tracker/',
-    ultras: 'https://jlaurendi.github.io/50-states-100-miler/'
+    ultras: 'https://jlaurendi.github.io/50-states-100-miler/',
+    aoc: 'https://github.com/jlaurendi/advent-of-code'
   };
 
   // Top-level directories that correspond to a section of the page.
-  var SECTIONS = { about: '#about', experience: '#experience', projects: '#projects', running: '#running' };
+  var SECTIONS = { about: '#about', experience: '#experience', projects: '#projects', aoc: '#aoc', running: '#running' };
 
   // --- Output helpers ---------------------------------------------------
 
@@ -144,6 +145,21 @@
     return done + '/' + total + ' states run. ' + (total - done) + ' to go.';
   });
 
+  // Filled in by js/aoc.js once aoc.json loads.
+  var aocData = null;
+  if (window.AOC) window.AOC.then(function (data) { aocData = data; });
+
+  var aocTxt = file(function () {
+    if (!aocData) return ['Calendar unavailable right now. Solutions: ', link('github.com/jlaurendi/advent-of-code', LINKS.aoc)];
+    return aocData.years.map(function (y) {
+      var have = {};
+      y.solved.forEach(function (s) { have[s.day] = true; });
+      var row = '';
+      for (var d = 1; d <= y.days; d++) row += have[d] ? '*' : '.';
+      return y.year + ' ' + row + Array(26 - y.days).join(' ') + ' ' + y.solved.length + '/' + y.days;
+    }).join('\n');
+  }, LINKS.aoc);
+
   var experience = buildExperience();
   function pick(names) {
     var out = {};
@@ -155,6 +171,7 @@
     about: dir({ 'about.txt': aboutTxt }),
     experience: dir(experience),
     projects: dir(buildProjects()),
+    aoc: dir({ 'stars.txt': aocTxt }),
     running: dir({ 'pr.txt': prTxt, 'states.txt': statesTxt }),
     roles: dir({
       'software-engineer': dir(pick(['airtable', 'superagent', 'onesignal', 'pushpage'])),
@@ -270,7 +287,7 @@
       }
     },
     open: {
-      desc: 'open a link or project (github, linkedin, map, parks, ultras)',
+      desc: 'open a link or project (github, linkedin, map, parks, ultras, aoc)',
       run: function (args) {
         var target = operands(args)[0] || '';
         var url = LINKS[target.toLowerCase()];

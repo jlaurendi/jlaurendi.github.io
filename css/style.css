@@ -712,7 +712,103 @@ var {
 }
 
 /* ========================================
-   §4 Running
+   §4 Advent of Code — one row of day cells per year
+   ======================================== */
+.aoc .container {
+  display: flex;
+  flex-direction: column;
+}
+
+.aoc .prose a {
+  color: var(--link);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+.aoc-cal {
+  display: grid;
+  grid-template-columns: auto repeat(25, minmax(0, 1fr));
+  gap: 4px;
+  align-items: center;
+  width: 100%;
+  margin-bottom: 16px;
+}
+
+.aoc-cal:empty {
+  display: none;
+}
+
+.aoc-year {
+  grid-column: 1;
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  color: var(--ink-3);
+  padding-right: 8px;
+  font-variant-numeric: lining-nums;
+}
+
+.aoc-day {
+  aspect-ratio: 1;
+  border: 1.5px solid var(--rule);
+  background: transparent;
+}
+
+a.aoc-day {
+  border-color: var(--lang, var(--ink));
+  background: var(--lang, var(--ink));
+  transition: transform 0.1s ease;
+}
+
+a.aoc-day:hover,
+a.aoc-day:focus-visible {
+  transform: scale(1.35);
+  outline: none;
+  box-shadow: 0 0 0 1.5px var(--paper), 0 0 0 3px var(--lang, var(--ink));
+}
+
+.aoc-day.next {
+  border-style: dashed;
+  border-color: var(--accent);
+  animation: blink 1.1s steps(1) infinite;
+}
+
+.lang-python { --lang: var(--ink); }
+.lang-ruby { --lang: var(--accent); }
+.lang-rust { --lang: var(--link); }
+
+.aoc-legend {
+  list-style: none;
+  display: flex;
+  justify-content: center;
+  gap: 20px;
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  color: var(--ink-2);
+  margin-bottom: 36px;
+}
+
+.aoc-legend li {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.aoc-legend li::before {
+  content: '';
+  width: 10px;
+  height: 10px;
+  background: var(--lang);
+}
+
+.aoc-error {
+  font-family: var(--font-mono);
+  font-size: 0.8rem;
+  color: var(--ink-3);
+  margin-bottom: 24px;
+}
+
+/* ========================================
+   §5 Running
    ======================================== */
 .running {
   position: relative;
@@ -1127,8 +1223,20 @@ var {
     justify-content: center;
   }
 
+  .nav-links {
+    gap: 12px;
+  }
+
   .section {
     padding: 56px 0;
+  }
+
+  .aoc-cal {
+    gap: 2px;
+  }
+
+  .aoc-day {
+    border-width: 1px;
   }
 
   .state-grid {
