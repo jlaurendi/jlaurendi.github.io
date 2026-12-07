@@ -5,206 +5,225 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Joe Laurendi — Software Engineer, Founder, Marathon Runner</title>
   <meta name="description" content="Personal site of Joe Laurendi. Software engineer at Airtable, marathon runner chasing 50 states, and startup founder.">
+  <meta name="color-scheme" content="light dark">
   <link rel="icon" type="image/svg+xml" href="favicon.svg">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Manrope:wght@600;700;800&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:ital,wght@0,400;0,500;0,600;1,400&family=STIX+Two+Text:ital,wght@0,400;0,600;0,700;1,400;1,600&family=Press+Start+2P&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="css/style.css">
 </head>
 <body>
 
-  <!-- ===== Sticky Nav ===== -->
+  <!-- ===== Nav ===== -->
   <nav class="nav" id="nav">
     <div class="nav-inner">
-      <a href="#" class="nav-logo">JL</a>
+      <a href="#" class="nav-logo" aria-label="Top">~/jl</a>
       <div class="nav-links">
-        <a href="#about">About</a>
-        <a href="#experience">Experience</a>
-        <a href="#projects">Projects</a>
-        <a href="#running">Running</a>
+        <a href="#about"><span class="nav-num">§1</span>about</a>
+        <a href="#experience"><span class="nav-num">§2</span>experience</a>
+        <a href="#projects"><span class="nav-num">§3</span>projects</a>
+        <a href="#running"><span class="nav-num">§4</span>running</a>
       </div>
       <div class="nav-social">
         <a href="https://github.com/jlaurendi" target="_blank" rel="noopener noreferrer" aria-label="GitHub">
-          <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><path d="M12 0C5.37 0 0 5.37 0 12c0 5.31 3.435 9.795 8.205 11.385.6.105.825-.255.825-.57 0-.285-.015-1.23-.015-2.235-3.015.555-3.795-.735-4.035-1.41-.135-.345-.72-1.41-1.23-1.695-.42-.225-1.02-.78-.015-.795.945-.015 1.62.87 1.845 1.23 1.08 1.815 2.805 1.305 3.495.99.105-.78.42-1.305.765-1.605-2.67-.3-5.46-1.335-5.46-5.925 0-1.305.465-2.385 1.23-3.225-.12-.3-.54-1.53.12-3.18 0 0 1.005-.315 3.3 1.23.96-.27 1.98-.405 3-.405s2.04.135 3 .405c2.295-1.56 3.3-1.23 3.3-1.23.66 1.65.24 2.88.12 3.18.765.84 1.23 1.905 1.23 3.225 0 4.605-2.805 5.625-5.475 5.925.435.375.81 1.095.81 2.22 0 1.605-.015 2.895-.015 3.3 0 .315.225.69.825.57A12.02 12.02 0 0024 12c0-6.63-5.37-12-12-12z"/></svg>
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M12 0C5.37 0 0 5.37 0 12c0 5.31 3.435 9.795 8.205 11.385.6.105.825-.255.825-.57 0-.285-.015-1.23-.015-2.235-3.015.555-3.795-.735-4.035-1.41-.135-.345-.72-1.41-1.23-1.695-.42-.225-1.02-.78-.015-.795.945-.015 1.62.87 1.845 1.23 1.08 1.815 2.805 1.305 3.495.99.105-.78.42-1.305.765-1.605-2.67-.3-5.46-1.335-5.46-5.925 0-1.305.465-2.385 1.23-3.225-.12-.3-.54-1.53.12-3.18 0 0 1.005-.315 3.3 1.23.96-.27 1.98-.405 3-.405s2.04.135 3 .405c2.295-1.56 3.3-1.23 3.3-1.23.66 1.65.24 2.88.12 3.18.765.84 1.23 1.905 1.23 3.225 0 4.605-2.805 5.625-5.475 5.925.435.375.81 1.095.81 2.22 0 1.605-.015 2.895-.015 3.3 0 .315.225.69.825.57A12.02 12.02 0 0024 12c0-6.63-5.37-12-12-12z"/></svg>
         </a>
         <a href="https://linkedin.com/in/jlaurendi" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn">
-          <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433a2.062 2.062 0 01-2.063-2.065 2.064 2.064 0 112.063 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z"/></svg>
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433a2.062 2.062 0 01-2.063-2.065 2.064 2.064 0 112.063 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z"/></svg>
         </a>
       </div>
     </div>
   </nav>
 
   <!-- ===== Hero ===== -->
-  <section class="hero" id="hero">
-    <div class="hero-bg"></div>
-    <div class="hero-content">
+  <header class="hero" id="hero">
+    <svg class="hero-scope" id="hero-scope" viewBox="-1.1 -1.1 2.2 2.2" aria-hidden="true">
+      <line x1="-1.1" y1="0" x2="1.1" y2="0" class="scope-axis"/>
+      <line x1="0" y1="-1.1" x2="0" y2="1.1" class="scope-axis"/>
+      <path id="hero-scope-path" class="scope-curve" d=""/>
+    </svg>
+    <div class="container hero-content">
+      <p class="prompt"><span class="prompt-host">guest@laurendi</span>:<span class="prompt-dir">~</span>$ whoami<span class="cursor" aria-hidden="true"></span></p>
       <h1 class="hero-name">Joe Laurendi</h1>
-      <p class="hero-tagline">Software Engineer. Founder. Marathon Runner.</p>
+      <div class="theorem">
+        <p>
+          <span class="thm-label">Theorem 1.</span>
+          <em>Joe</em> &isin; <var>E</var> &cap; <var>F</var> &cap; <var>R</var>, where <var>E</var> is the set of software engineers, <var>F</var> the set of founders, and <var>R</var> the set of marathon runners.
+        </p>
+        <p class="proof"><em>Proof.</em> By construction; see &sect;2&ndash;&sect;4. <span class="qed">&#8718;</span></p>
+      </div>
       <div class="hero-social">
         <a href="https://github.com/jlaurendi" target="_blank" rel="noopener noreferrer" class="hero-social-link">
-          <svg width="24" height="24" viewBox="0 0 24 24" fill="currentColor"><path d="M12 0C5.37 0 0 5.37 0 12c0 5.31 3.435 9.795 8.205 11.385.6.105.825-.255.825-.57 0-.285-.015-1.23-.015-2.235-3.015.555-3.795-.735-4.035-1.41-.135-.345-.72-1.41-1.23-1.695-.42-.225-1.02-.78-.015-.795.945-.015 1.62.87 1.845 1.23 1.08 1.815 2.805 1.305 3.495.99.105-.78.42-1.305.765-1.605-2.67-.3-5.46-1.335-5.46-5.925 0-1.305.465-2.385 1.23-3.225-.12-.3-.54-1.53.12-3.18 0 0 1.005-.315 3.3 1.23.96-.27 1.98-.405 3-.405s2.04.135 3 .405c2.295-1.56 3.3-1.23 3.3-1.23.66 1.65.24 2.88.12 3.18.765.84 1.23 1.905 1.23 3.225 0 4.605-2.805 5.625-5.475 5.925.435.375.81 1.095.81 2.22 0 1.605-.015 2.895-.015 3.3 0 .315.225.69.825.57A12.02 12.02 0 0024 12c0-6.63-5.37-12-12-12z"/></svg>
-          GitHub
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M12 0C5.37 0 0 5.37 0 12c0 5.31 3.435 9.795 8.205 11.385.6.105.825-.255.825-.57 0-.285-.015-1.23-.015-2.235-3.015.555-3.795-.735-4.035-1.41-.135-.345-.72-1.41-1.23-1.695-.42-.225-1.02-.78-.015-.795.945-.015 1.62.87 1.845 1.23 1.08 1.815 2.805 1.305 3.495.99.105-.78.42-1.305.765-1.605-2.67-.3-5.46-1.335-5.46-5.925 0-1.305.465-2.385 1.23-3.225-.12-.3-.54-1.53.12-3.18 0 0 1.005-.315 3.3 1.23.96-.27 1.98-.405 3-.405s2.04.135 3 .405c2.295-1.56 3.3-1.23 3.3-1.23.66 1.65.24 2.88.12 3.18.765.84 1.23 1.905 1.23 3.225 0 4.605-2.805 5.625-5.475 5.925.435.375.81 1.095.81 2.22 0 1.605-.015 2.895-.015 3.3 0 .315.225.69.825.57A12.02 12.02 0 0024 12c0-6.63-5.37-12-12-12z"/></svg>
+          github
         </a>
         <a href="https://linkedin.com/in/jlaurendi" target="_blank" rel="noopener noreferrer" class="hero-social-link">
-          <svg width="24" height="24" viewBox="0 0 24 24" fill="currentColor"><path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433a2.062 2.062 0 01-2.063-2.065 2.064 2.064 0 112.063 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z"/></svg>
-          LinkedIn
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433a2.062 2.062 0 01-2.063-2.065 2.064 2.064 0 112.063 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z"/></svg>
+          linkedin
         </a>
       </div>
     </div>
-  </section>
+  </header>
 
-  <!-- ===== About ===== -->
+  <main>
+
+  <!-- ===== §1 About ===== -->
   <section class="section about fade-in-section" id="about">
     <div class="container">
-      <h2 class="section-title">About</h2>
-      <p class="about-text">
+      <h2 class="section-title"><span class="section-num">&sect;1</span>About</h2>
+      <p class="prose">
         I'm a software engineer and startup founder with 15+ years of experience building products from zero to scale. I co-founded Bright Cellars, growing it from an idea to 100+ employees and 8-figure revenue. These days I'm building AI-powered tools at Airtable. When I'm not coding, I'm chasing my goal of running a marathon in all 50 U.S. states.
       </p>
-      <div class="stats-row">
-        <div class="stat-pill">
-          <span class="stat-pill-value">15+</span>
-          <span class="stat-pill-label">years in tech</span>
-        </div>
-        <div class="stat-pill">
-          <span class="stat-pill-value">23+</span>
-          <span class="stat-pill-label">years racing</span>
-        </div>
-        <div class="stat-pill">
-          <span class="stat-pill-value">28</span>
-          <span class="stat-pill-label">states down</span>
-        </div>
-      </div>
+      <table class="booktabs">
+        <caption><span class="caption-label">Table 1.</span> Selected invariants.</caption>
+        <thead>
+          <tr><th>quantity</th><th>value</th></tr>
+        </thead>
+        <tbody>
+          <tr><td><code>years_in_tech</code></td><td class="num">&ge; 15</td></tr>
+          <tr><td><code>years_racing</code></td><td class="num">&ge; 23</td></tr>
+          <tr><td><code>|states_run|</code></td><td class="num">= 28</td></tr>
+        </tbody>
+      </table>
     </div>
   </section>
 
-  <!-- ===== Experience ===== -->
+  <!-- ===== §2 Experience ===== -->
   <section class="section experience fade-in-section" id="experience">
     <div class="container">
-      <h2 class="section-title">Experience</h2>
-      <div class="timeline">
+      <h2 class="section-title"><span class="section-num">&sect;2</span>Experience</h2>
+      <p class="cmd"><span class="cmd-prompt">$</span> git log --graph --career</p>
 
-        <div class="timeline-item">
-          <div class="timeline-dot"></div>
-          <div class="timeline-card">
-            <span class="timeline-date">Oct 2025 &mdash; Present</span>
-            <h3 class="timeline-role">Software Engineer</h3>
-            <h4 class="timeline-company">Airtable</h4>
-            <p class="timeline-desc">Building Superagent</p>
+      <ol class="log">
+        <li class="log-item is-head">
+          <div class="log-meta">
+            <span class="log-hash" title="2025 in hex">0x7E9</span>
+            <span class="log-date">Oct 2025 &ndash; present</span>
+            <span class="log-ref">(HEAD &rarr; main)</span>
           </div>
-        </div>
+          <h3 class="log-role">Software Engineer <span class="log-company">Airtable</span></h3>
+          <p class="log-desc">Building Superagent.</p>
+        </li>
 
-        <div class="timeline-item">
-          <div class="timeline-dot"></div>
-          <div class="timeline-card">
-            <span class="timeline-date">Oct 2024 &mdash; Oct 2025</span>
-            <h3 class="timeline-role">Founding Software Engineer</h3>
-            <h4 class="timeline-company">Superagent</h4>
-            <p class="timeline-desc">Acquired by Airtable</p>
+        <li class="log-item">
+          <div class="log-meta">
+            <span class="log-hash" title="2024 in hex">0x7E8</span>
+            <span class="log-date">Oct 2024 &ndash; Oct 2025</span>
+            <span class="log-ref log-ref-merge">(merged into airtable)</span>
           </div>
-        </div>
+          <h3 class="log-role">Founding Software Engineer <span class="log-company">DeepSky</span></h3>
+          <p class="log-desc">Acquired by Airtable.</p>
+        </li>
 
-        <div class="timeline-item">
-          <div class="timeline-dot"></div>
-          <div class="timeline-card">
-            <span class="timeline-date">Jan 2022 &mdash; Oct 2024</span>
-            <h3 class="timeline-role">Senior Engineering Manager</h3>
-            <h4 class="timeline-company">OneSignal</h4>
-            <p class="timeline-desc">Push notifications at scale &mdash; 10B+ messages/day</p>
+        <li class="log-item">
+          <div class="log-meta">
+            <span class="log-hash" title="2022 in hex">0x7E6</span>
+            <span class="log-date">Jan 2022 &ndash; Oct 2024</span>
           </div>
-        </div>
+          <h3 class="log-role">Senior Engineering Manager <span class="log-company">OneSignal</span></h3>
+          <p class="log-desc">Push notifications at scale &mdash; 10<sup>10</sup>+ messages/day.</p>
+        </li>
 
-        <div class="timeline-item">
-          <div class="timeline-dot"></div>
-          <div class="timeline-card">
-            <span class="timeline-date">Oct 2013 &mdash; Aug 2021</span>
-            <h3 class="timeline-role">CTO &amp; Co-Founder</h3>
-            <h4 class="timeline-company">Bright Cellars</h4>
-            <p class="timeline-desc">Idea &rarr; 100+ employees, 8-figure revenue</p>
+        <li class="log-item">
+          <div class="log-meta">
+            <span class="log-hash" title="2013 in hex">0x7DD</span>
+            <span class="log-date">Oct 2013 &ndash; Aug 2021</span>
           </div>
-        </div>
+          <h3 class="log-role">CTO &amp; Co-Founder <span class="log-company">Bright Cellars</span></h3>
+          <p class="log-desc">Idea &rarr; 100+ employees, 8-figure revenue.</p>
+        </li>
 
-        <div class="timeline-item">
-          <div class="timeline-dot"></div>
-          <div class="timeline-card">
-            <span class="timeline-date">Jun 2011 &mdash; Oct 2013</span>
-            <h3 class="timeline-role">Software Engineer</h3>
-            <h4 class="timeline-company">PushPage</h4>
-            <p class="timeline-desc">Early-stage startup building mobile engagement tools</p>
+        <li class="log-item">
+          <div class="log-meta">
+            <span class="log-hash" title="2011 in hex">0x7DB</span>
+            <span class="log-date">Jun 2011 &ndash; Oct 2013</span>
           </div>
-        </div>
+          <h3 class="log-role">Software Engineer <span class="log-company">PushPage</span></h3>
+          <p class="log-desc">Early-stage startup building mobile engagement tools.</p>
+        </li>
 
-        <div class="timeline-item">
-          <div class="timeline-dot"></div>
-          <div class="timeline-card">
-            <span class="timeline-date">2006 &mdash; 2011</span>
-            <h3 class="timeline-role">M.Eng in CS + BS in CS &amp; Mathematics</h3>
-            <h4 class="timeline-company">MIT</h4>
-            <p class="timeline-desc">Massachusetts Institute of Technology</p>
+        <li class="log-item is-root">
+          <div class="log-meta">
+            <span class="log-hash" title="2006 in hex">0x7D6</span>
+            <span class="log-date">2006 &ndash; 2011</span>
+            <span class="log-ref">(initial commit)</span>
           </div>
-        </div>
-
-      </div>
+          <h3 class="log-role">M.Eng in CS + B.S. in CS &amp; Mathematics <span class="log-company">MIT</span></h3>
+          <p class="log-desc">Massachusetts Institute of Technology.</p>
+        </li>
+      </ol>
     </div>
   </section>
 
-  <!-- ===== Projects ===== -->
+  <!-- ===== §3 Projects ===== -->
   <section class="section projects fade-in-section" id="projects">
     <div class="container">
-      <h2 class="section-title">Projects</h2>
+      <h2 class="section-title"><span class="section-num">&sect;3</span>Projects</h2>
       <div class="projects-grid">
 
         <a href="https://jlaurendi.github.io/jl-50-states/" target="_blank" rel="noopener noreferrer" class="project-card">
-          <div class="project-card-header">
-            <h3 class="project-title">50-State Marathon Tracker</h3>
-            <svg class="project-arrow" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17l9.2-9.2M7 7h10v10"/></svg>
-          </div>
+          <span class="project-num">3.1</span>
+          <h3 class="project-title">50-State Marathon Tracker</h3>
           <p class="project-desc">Interactive map of my quest to run a marathon in every U.S. state &mdash; 28 down, 22 to go.</p>
+          <span class="project-path">/jl-50-states <span class="project-arrow">&rarr;</span></span>
         </a>
 
         <a href="https://jlaurendi.github.io/national-park-tracker/" target="_blank" rel="noopener noreferrer" class="project-card">
-          <div class="project-card-header">
-            <h3 class="project-title">National Park Tracker</h3>
-            <svg class="project-arrow" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17l9.2-9.2M7 7h10v10"/></svg>
-          </div>
+          <span class="project-num">3.2</span>
+          <h3 class="project-title">National Park Tracker</h3>
           <p class="project-desc">Track visits to all 63 U.S. national parks &mdash; plan trips, set goals, earn badges, and build a photo scrapbook.</p>
+          <span class="project-path">/national-park-tracker <span class="project-arrow">&rarr;</span></span>
         </a>
 
         <a href="https://jlaurendi.github.io/50-states-100-miler/" target="_blank" rel="noopener noreferrer" class="project-card">
-          <div class="project-card-header">
-            <h3 class="project-title">50 States &middot; 100 Milers</h3>
-            <svg class="project-arrow" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17l9.2-9.2M7 7h10v10"/></svg>
-          </div>
+          <span class="project-num">3.3</span>
+          <h3 class="project-title">50 States &middot; 100 Milers</h3>
           <p class="project-desc">Map of ~230 100-mile ultramarathons across all 50 states &mdash; filter by month, surface, WSER qualifier, and more.</p>
+          <span class="project-path">/50-states-100-miler <span class="project-arrow">&rarr;</span></span>
         </a>
 
       </div>
     </div>
   </section>
 
-  <!-- ===== Running ===== -->
+  <!-- ===== §4 Running ===== -->
   <section class="section running fade-in-section" id="running">
     <div class="container">
-      <h2 class="section-title">The 50-State Challenge</h2>
-      <p class="running-text">
+      <h2 class="section-title"><span class="section-num">&sect;4</span>The 50-State Challenge</h2>
+      <p class="prose">
         I'm on a mission to run a marathon in every U.S. state. From the streets of Berlin (PR: <span class="pr-time" id="pr-time" title="Just 65 seconds from sub-3:00...">3:01:04</span>) to ultramarathons, running is the thread that ties everything together.
       </p>
-      <div class="running-stats">
-        <div class="running-stat">
-          <span class="running-stat-value">28<span class="running-stat-dim">/50</span></span>
-          <span class="running-stat-label">States</span>
-        </div>
-        <div class="running-stat">
-          <span class="running-stat-value">3:01:04</span>
-          <span class="running-stat-label">Marathon PR (Berlin)</span>
-        </div>
-        <div class="running-stat">
-          <span class="running-stat-value">5K&ndash;Ultra</span>
-          <span class="running-stat-label">Race distances</span>
-        </div>
+
+      <div class="equation" role="img" aria-label="Progress equals 28 over 50, which is 0.56">
+        <span class="eq-body">
+          <var>p</var> =
+          <span class="frac"><span class="frac-num">|states run|</span><span class="frac-den">|states|</span></span>
+          =
+          <span class="frac"><span class="frac-num">28</span><span class="frac-den">50</span></span>
+          = 0.56
+        </span>
+        <span class="eq-num">(4.1)</span>
       </div>
+
+      <div class="state-grid" id="state-grid" data-done="28" data-total="50" aria-hidden="true"></div>
+
+      <dl class="running-stats">
+        <div class="running-stat">
+          <dt>states</dt>
+          <dd>28<span class="running-stat-dim">/50</span></dd>
+        </div>
+        <div class="running-stat">
+          <dt>marathon PR (Berlin)</dt>
+          <dd>3:01:04</dd>
+        </div>
+        <div class="running-stat">
+          <dt>distances</dt>
+          <dd>5K &rarr; ultra</dd>
+        </div>
+      </dl>
+
       <a href="https://jlaurendi.github.io/jl-50-states/" target="_blank" rel="noopener noreferrer" class="running-cta">
-        View Interactive Map
-        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17l9.2-9.2M7 7h10v10"/></svg>
+        [ view interactive map &rarr; ]
       </a>
     </div>
     <div class="tall-grass" id="tall-grass" aria-hidden="true">
@@ -221,18 +240,16 @@
     </div>
   </section>
 
+  </main>
+
   <!-- ===== Footer ===== -->
   <footer class="footer">
-    <div class="container">
+    <div class="container footer-inner">
+      <p class="footer-text"><span class="qed">&#8718;</span> Typeset in HTML &amp; CSS, with a few easter eggs.</p>
       <div class="footer-social">
-        <a href="https://github.com/jlaurendi" target="_blank" rel="noopener noreferrer" aria-label="GitHub">
-          <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><path d="M12 0C5.37 0 0 5.37 0 12c0 5.31 3.435 9.795 8.205 11.385.6.105.825-.255.825-.57 0-.285-.015-1.23-.015-2.235-3.015.555-3.795-.735-4.035-1.41-.135-.345-.72-1.41-1.23-1.695-.42-.225-1.02-.78-.015-.795.945-.015 1.62.87 1.845 1.23 1.08 1.815 2.805 1.305 3.495.99.105-.78.42-1.305.765-1.605-2.67-.3-5.46-1.335-5.46-5.925 0-1.305.465-2.385 1.23-3.225-.12-.3-.54-1.53.12-3.18 0 0 1.005-.315 3.3 1.23.96-.27 1.98-.405 3-.405s2.04.135 3 .405c2.295-1.56 3.3-1.23 3.3-1.23.66 1.65.24 2.88.12 3.18.765.84 1.23 1.905 1.23 3.225 0 4.605-2.805 5.625-5.475 5.925.435.375.81 1.095.81 2.22 0 1.605-.015 2.895-.015 3.3 0 .315.225.69.825.57A12.02 12.02 0 0024 12c0-6.63-5.37-12-12-12z"/></svg>
-        </a>
-        <a href="https://linkedin.com/in/jlaurendi" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn">
-          <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433a2.062 2.062 0 01-2.063-2.065 2.064 2.064 0 112.063 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z"/></svg>
-        </a>
+        <a href="https://github.com/jlaurendi" target="_blank" rel="noopener noreferrer">github</a>
+        <a href="https://linkedin.com/in/jlaurendi" target="_blank" rel="noopener noreferrer">linkedin</a>
       </div>
-      <p class="footer-text">Built with HTML, CSS, and a few easter eggs.</p>
     </div>
   </footer>
 
@@ -254,7 +271,7 @@
           <p class="konami-pokemon-name" id="konami-pokemon-name"></p>
           <div class="konami-pokemon-art" id="konami-pokemon-art"></div>
         </div>
-        <button class="konami-close" id="konami-close">&times;</button>
+        <button class="konami-close" id="konami-close" aria-label="Close">&times;</button>
       </div>
     </div>
   </div>
