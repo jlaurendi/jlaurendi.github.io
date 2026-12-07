@@ -12,7 +12,7 @@
   if (!form || !input || !log) return;
 
   var PROMPT_HOST = 'guest@laurendi';
-  var cwd = [];            // path segments below ~
+  var cwd = ['jl'];        // path segments below ~ (the site lives in ~/jl)
   var history = [];
   var histIndex = 0;
 
@@ -151,7 +151,7 @@
     return out;
   }
 
-  var ROOT = dir({
+  var SITE_DIR = dir({
     about: dir({ 'about.txt': aboutTxt }),
     experience: dir(experience),
     projects: dir(buildProjects()),
@@ -162,6 +162,9 @@
       'marathon-runner': dir({ 'pr.txt': prTxt, 'states.txt': statesTxt })
     })
   });
+
+  // ~ is /home/guest; the site itself is ~/jl, matching the nav logo.
+  var ROOT = dir({ jl: SITE_DIR });
 
   // Resolve a path relative to cwd. Returns { node, segs } or null.
   function resolve(path) {
@@ -250,7 +253,7 @@
         if (r.node.type !== 'dir') return printErr('cd: not a directory: ' + path);
         cwd = r.segs;
         updateLabel();
-        scrollTo(SECTIONS[cwd[0]] || '#hero');
+        scrollTo((cwd[0] === 'jl' && SECTIONS[cwd[1]]) || '#hero');
       }
     },
     cat: {
@@ -275,7 +278,7 @@
           var r = resolve(target);
           if (target && r && r.node.url) url = r.node.url;
         }
-        if (!url) return printErr('open: try one of: ' + Object.keys(LINKS).join(', ') + ', or a file in ~/projects');
+        if (!url) return printErr('open: try one of: ' + Object.keys(LINKS).join(', ') + ', or a file in ~/jl/projects');
         print(['opening ', link(url.replace(/^https?:\/\//, ''), url), ' …']);
         window.open(url, '_blank', 'noopener');
       }
