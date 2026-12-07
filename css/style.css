@@ -196,36 +196,133 @@ var {
   padding: 96px 0 64px;
 }
 
-.hero-scope {
-  position: absolute;
-  right: max(-4vw, calc(50% - 560px));
-  top: 50%;
-  width: min(44vw, 480px);
-  height: min(44vw, 480px);
-  transform: translateY(-50%);
-  pointer-events: none;
-  overflow: visible;
-}
-
-.scope-axis {
-  stroke: var(--ink-3);
-  stroke-width: 0.004;
-  stroke-dasharray: 0.02 0.02;
-  opacity: 0.6;
-}
-
-.scope-curve {
-  fill: none;
-  stroke: var(--accent);
-  stroke-width: 0.006;
-  opacity: 0.55;
-  stroke-linejoin: round;
-}
-
 .hero-content {
   position: relative;
   width: 100%;
-  max-width: 1040px;
+  max-width: 1080px;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 56px;
+}
+
+.hero-main {
+  min-width: 0;
+}
+
+/* --- neofetch window --- */
+.neofetch {
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  line-height: 1.6;
+  background: var(--paper);
+  border: 1.5px solid var(--ink);
+  box-shadow: 6px 6px 0 var(--shadow);
+}
+
+.neofetch-bar {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 6px 10px;
+  border-bottom: 1.5px solid var(--ink);
+  background: var(--paper-2);
+  color: var(--ink-2);
+  font-size: 0.68rem;
+}
+
+.neofetch-dots {
+  display: flex;
+  gap: 5px;
+}
+
+.neofetch-dots i {
+  width: 9px;
+  height: 9px;
+  border: 1.5px solid var(--ink);
+}
+
+.neofetch-title {
+  flex: 1;
+  text-align: center;
+  margin-right: 37px; /* balance the dots so the title is centered */
+}
+
+.neofetch-screen {
+  padding: 14px 18px 18px;
+}
+
+.neofetch-screen .prompt {
+  font-size: inherit;
+  margin-bottom: 10px;
+}
+
+.neofetch-body {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-start;
+  gap: 8px 22px;
+  white-space: normal;
+}
+
+/* Box-drawing/block glyphs: use system monos that are known to include them */
+.neofetch-logo {
+  font-family: ui-monospace, Menlo, Consolas, 'DejaVu Sans Mono', monospace;
+  font-size: 0.95em;
+  line-height: 1;
+  color: var(--accent);
+  margin: 2px 0 0;
+}
+
+.neofetch-info {
+  color: var(--ink);
+  white-space: nowrap;
+}
+
+.nf-key {
+  color: var(--accent);
+  font-weight: 600;
+}
+
+.nf-head .nf-key {
+  color: var(--done);
+}
+
+.nf-rule {
+  color: var(--ink-3);
+}
+
+.nf-theme-dark {
+  display: none;
+}
+
+@media (prefers-color-scheme: dark) {
+  .nf-theme-light { display: none; }
+  .nf-theme-dark { display: inline; }
+}
+
+.nf-swatches {
+  display: flex;
+  margin-top: 8px;
+}
+
+.nf-swatches i {
+  width: 1.6em;
+  height: 1em;
+}
+
+.nf-swatches i:nth-child(1) { background: var(--ink); }
+.nf-swatches i:nth-child(2) { background: var(--accent); }
+.nf-swatches i:nth-child(3) { background: var(--done); }
+.nf-swatches i:nth-child(4) { background: var(--link); }
+.nf-swatches i:nth-child(5) { background: var(--gb-1); }
+.nf-swatches i:nth-child(6) { background: var(--gb-2); }
+.nf-swatches i:nth-child(7) { background: var(--ink-3); }
+.nf-swatches i:nth-child(8) { background: var(--rule); }
+
+/* neofetch printed by the REPL command */
+.repl-out .neofetch-body {
+  margin: 4px 0 2px;
 }
 
 .prompt {
@@ -988,6 +1085,17 @@ var {
 /* ========================================
    Responsive
    ======================================== */
+/* Not enough room beside the REPL: hide the neofetch window (the `neofetch` command still works) */
+@media (max-width: 960px) {
+  .hero-content {
+    display: block;
+  }
+
+  .neofetch {
+    display: none;
+  }
+}
+
 @media (max-width: 767px) {
   html {
     font-size: 17px;
@@ -999,13 +1107,6 @@ var {
 
   .nav-links {
     gap: 16px;
-  }
-
-  .hero-scope {
-    right: -30vw;
-    width: 90vw;
-    height: 90vw;
-    opacity: 0.45;
   }
 
   .prose {

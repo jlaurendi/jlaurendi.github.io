@@ -139,9 +139,8 @@
   var aboutTxt = file(function () { return plainText(document.querySelector('#about .prose')); });
   var prTxt = file(function () { return 'Berlin Marathon — 3:01:04. 65 seconds from sub-3. Working on it.'; });
   var statesTxt = file(function () {
-    var grid = document.getElementById('state-grid');
-    var done = grid ? Number(grid.dataset.done) : 28;
-    var total = grid ? Number(grid.dataset.total) : 50;
+    var done = window.SITE.statesDone;
+    var total = window.SITE.statesTotal;
     return done + '/' + total + ' states run. ' + (total - done) + ' to go.';
   });
 
@@ -217,6 +216,16 @@
     whoami: {
       desc: 'print the current user',
       run: function () { print('Joe Laurendi'); }
+    },
+    neofetch: {
+      desc: 'show system info',
+      run: function () {
+        var body = document.getElementById('neofetch-body');
+        if (!body) return printErr('neofetch: command not found');
+        var copy = body.cloneNode(true);
+        copy.removeAttribute('id');
+        print(copy);
+      }
     },
     ls: {
       desc: 'list directory contents',

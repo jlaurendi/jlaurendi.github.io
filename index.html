@@ -37,12 +37,8 @@
 
   <!-- ===== Hero ===== -->
   <header class="hero" id="hero">
-    <svg class="hero-scope" id="hero-scope" viewBox="-1.1 -1.1 2.2 2.2" aria-hidden="true">
-      <line x1="-1.1" y1="0" x2="1.1" y2="0" class="scope-axis"/>
-      <line x1="0" y1="-1.1" x2="0" y2="1.1" class="scope-axis"/>
-      <path id="hero-scope-path" class="scope-curve" d=""/>
-    </svg>
     <div class="container hero-content">
+      <div class="hero-main">
       <p class="prompt"><span class="prompt-host">guest@laurendi</span>:<span class="prompt-dir">~</span>$ whoami</p>
       <h1 class="hero-name">Joe Laurendi</h1>
       <div class="repl" id="repl">
@@ -65,6 +61,42 @@
           linkedin
         </a>
       </div>
+      </div>
+
+      <!-- neofetch window -->
+      <aside class="neofetch" aria-label="System info, neofetch style">
+        <div class="neofetch-bar" aria-hidden="true">
+          <span class="neofetch-dots"><i></i><i></i><i></i></span>
+          <span class="neofetch-title">guest@laurendi: ~</span>
+        </div>
+        <div class="neofetch-screen">
+          <p class="prompt" aria-hidden="true"><span class="prompt-host">guest@laurendi</span>:<span class="prompt-dir">~</span>$ neofetch</p>
+          <div class="neofetch-body" id="neofetch-body">
+<pre class="neofetch-logo" aria-hidden="true">      ██  ██
+      ██  ██
+      ██  ██
+      ██  ██
+ ██   ██  ██
+ ██   ██  ██
+  █████   ███████</pre>
+            <div class="neofetch-info">
+              <div class="nf-head"><span class="nf-key">guest</span>@<span class="nf-key">laurendi</span></div>
+              <div class="nf-rule" aria-hidden="true">--------------</div>
+              <div><span class="nf-key">Role</span>: Software Engineer</div>
+              <div><span class="nf-key">Company</span>: Airtable</div>
+              <div><span class="nf-key">Building</span>: Superagent</div>
+              <div><span class="nf-key">Co-founded</span>: Bright Cellars</div>
+              <div><span class="nf-key">Education</span>: MIT (CS &amp; Math)</div>
+              <div><span class="nf-key">Experience</span>: 15+ years</div>
+              <div><span class="nf-key">States</span>: <span data-site="statesDone">28</span>/<span data-site="statesTotal">50</span> marathons</div>
+              <div><span class="nf-key">Marathon PR</span>: 3:01:04</div>
+              <div><span class="nf-key">Racing</span>: 23+ years</div>
+              <div><span class="nf-key">Theme</span>: <span class="nf-theme-light">graph-paper</span><span class="nf-theme-dark">blackboard</span></div>
+              <div class="nf-swatches" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+            </div>
+          </div>
+        </div>
+      </aside>
     </div>
   </header>
 
@@ -156,7 +188,7 @@
         <a href="https://jlaurendi.github.io/jl-50-states/" target="_blank" rel="noopener noreferrer" class="project-card">
           <span class="project-num">3.1</span>
           <h3 class="project-title">50-State Marathon Tracker</h3>
-          <p class="project-desc">Interactive map of my quest to run a marathon in every U.S. state &mdash; 28 down, 22 to go.</p>
+          <p class="project-desc">Interactive map of my quest to run a marathon in every U.S. state &mdash; <span data-site="statesDone">28</span> down, <span data-site="statesLeft">22</span> to go.</p>
           <span class="project-path">/jl-50-states <span class="project-arrow">&rarr;</span></span>
         </a>
 
@@ -186,12 +218,12 @@
         I'm on a mission to run a marathon in every U.S. state. From the streets of Berlin (PR: <span class="pr-time" id="pr-time" title="Just 65 seconds from sub-3:00...">3:01:04</span>) to ultramarathons, running is the thread that ties everything together.
       </p>
 
-      <div class="state-grid" id="state-grid" data-done="28" data-total="50" aria-hidden="true"></div>
+      <div class="state-grid" id="state-grid" aria-hidden="true"></div>
 
       <dl class="running-stats">
         <div class="running-stat">
           <dt>states</dt>
-          <dd>28<span class="running-stat-dim">/50</span></dd>
+          <dd><span data-site="statesDone">28</span><span class="running-stat-dim">/<span data-site="statesTotal">50</span></span></dd>
         </div>
         <div class="running-stat">
           <dt>marathon PR (Berlin)</dt>
@@ -258,6 +290,7 @@
   </div>
 
 
+  <script src="js/config.js"></script>
   <script src="js/app.js"></script>
   <script src="js/repl.js"></script>
   <script src="js/easter-eggs.js"></script>

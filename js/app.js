@@ -54,13 +54,10 @@
     });
   });
 
-  const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-
   // --- 50-State Progress Grid ---
   const grid = document.getElementById('state-grid');
   if (grid) {
-    const done = Number(grid.dataset.done) || 0;
-    const total = Number(grid.dataset.total) || 50;
+    const { statesDone: done, statesTotal: total } = window.SITE;
     const frag = document.createDocumentFragment();
     for (let i = 0; i < total; i++) {
       const cell = document.createElement('span');
@@ -68,41 +65,5 @@
       frag.appendChild(cell);
     }
     grid.appendChild(frag);
-  }
-
-  // --- Hero Lissajous Curve (x = sin(3t + φ), y = sin(4t)) ---
-  const scopePath = document.getElementById('hero-scope-path');
-  if (scopePath) {
-    const STEPS = 600;
-    const draw = (phase) => {
-      let d = '';
-      for (let i = 0; i <= STEPS; i++) {
-        const t = (i / STEPS) * Math.PI * 2;
-        const x = Math.sin(3 * t + phase).toFixed(4);
-        const y = (-Math.sin(4 * t)).toFixed(4);
-        d += (i === 0 ? 'M' : 'L') + x + ' ' + y;
-      }
-      scopePath.setAttribute('d', d);
-    };
-
-    draw(Math.PI / 4);
-
-    if (!reduceMotion) {
-      const hero = document.getElementById('hero');
-      let visible = true;
-      if ('IntersectionObserver' in window && hero) {
-        new IntersectionObserver((entries) => {
-          visible = entries[0].isIntersecting;
-        }).observe(hero);
-      }
-      const start = performance.now();
-      const tick = (now) => {
-        if (visible && !document.hidden) {
-          draw(Math.PI / 4 + (now - start) / 6000);
-        }
-        requestAnimationFrame(tick);
-      };
-      requestAnimationFrame(tick);
-    }
   }
 })();
