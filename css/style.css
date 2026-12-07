@@ -425,6 +425,15 @@ a:hover {
 /* ========================================
    Projects
    ======================================== */
+.projects-note {
+  color: var(--text-secondary);
+  font-size: 0.95rem;
+  line-height: 1.6;
+  text-align: center;
+  max-width: 640px;
+  margin: 0 auto 32px;
+}
+
 .projects-grid {
   display: grid;
   grid-template-columns: repeat(3, 1fr);
